@@ -46,7 +46,7 @@ public class NumericalArrays {
 
     double temp = 0;
 
-    for(int i=0; i<numarray.length-1;i++){
+    for(int i=0; i<numarray.length;i++){
       temp=numarray[i];
       if(temp<min){
         min=temp;
@@ -70,7 +70,7 @@ public class NumericalArrays {
     double temp = 0;
 
 
-    for(int i=0; i<numarray.length-1;i++){
+    for(int i=0; i<numarray.length;i++){
       temp = numarray[i];
 
       if(temp>max){
@@ -92,7 +92,7 @@ public class NumericalArrays {
     int min = Integer.MAX_VALUE;
     int temp = 0;
 
-    for(int i=0; i<numarray.length-1; i++){
+    for(int i=0; i<numarray.length; i++){
       temp = numarray[i];
 
       if(temp<min){
@@ -203,50 +203,49 @@ public class NumericalArrays {
    * argument.
    */
   public static int mode(int[] numarray) {
+    //Spara värdena i en array och gå sedan igenom den en sista gång där man jämför värdet av hur ofta en viss
+    //Lön förekommer.
     int mode = 0;
     int temp = 0;
     int previousValue=mode;
-    //Spara värdena i en array och gå sedan igenom den en sista gång där man jämför värdet av hur ofta en viss
-    //Lön förekommer.
     int [] previousValueArray = new int [numarray.length];
+    int counter = 0;
 
-    for(int i=0; i<numarray.length;i++){
+    for(int i = 0; i<numarray.length;i++){
       temp = numarray[i];
-      previousValue=mode;
-      for(int j=0;j<numarray.length;j++){
-        if(temp==numarray[j]){
-          previousValue++;
+      
+      for(int j = 1; j<numarray.length;j++){
+        if(temp == numarray[j]){
+          counter++;
+
         }
       }
-      previousValueArray[i]=previousValue;
-      /*
-      if(previousValue>mode){
-        mode=previousValue;
-        //Använd en array istället.
-      }
-      */
-    }
-    int maxModeValue = Integer.MIN_VALUE;
-    int counter =0;
-    for(int k=0; k<previousValueArray.length;k++){
-      if(previousValueArray[k]>maxModeValue){
-        maxModeValue=previousValueArray[k];
-        counter++;
-      }
 
-      /*
-      if(counter/previousValueArray.length!=1){
-        System.out.println("There is no birth year that is more frequent than others.");
-        break;
-      }
-      */    
-      mode=maxModeValue;
+    
+
+      previousValueArray[i] = counter;
+      counter=0;
+    
+
     }
 
-    // Your code here
-    //Which number is most frequent.
+    int minValue = Integer.MIN_VALUE;
+    for(int i =0 ;i<numarray.length; i++){
+      if(previousValueArray[i]> minValue){
+        minValue = previousValueArray[i];
+        //System.out.println(minValue);
+      }
 
-    return mode+1961;
+    }
+
+    for(int i =0 ;i<numarray.length;i++){
+      if(previousValueArray[i]>=minValue){
+        //System.out.println(numarray[i]);
+        mode = numarray[i];
+      }
+    }
+ 
+    return mode;
   }
 
   /*
@@ -269,13 +268,23 @@ public class NumericalArrays {
   public static int numEqualElements(int[] numarray) {
     int same = 0;
     // Your code here
-    for(int i=0,k=1;i<numarray.length-1 ; i++,k++){
-      if(numarray[i]==numarray[i+1]){
+
+    for(int i=0,k=i+1;i<numarray.length-1 ; i++,k++){
+     
+      if(i>0 && numarray[i-1]== numarray[i]){
+        System.out.println("Two phone numbers in a row has the same number.");
+      }
+      if(numarray[i]==numarray[k]){
+        System.out.println("indx: "+k + "indx i " + i);
+        System.out.println("i: "+numarray[i]+" k: "+ numarray[k]);
+
         same+=1;
       }
+       System.out.println("i: "+numarray[i]+" k: "+ numarray[k]);
+  
     }
-    
     return same;
+
   }
 
   /*

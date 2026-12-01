@@ -59,7 +59,7 @@ public class A1 {
 	public static String GenerateRandomYear(){
 
 		//int randomYear = (int)((Math.random()*65)+1961);
-		return ""+(int)((Math.random()*65)+1961);
+		return ""+(int)((Math.random()*64)+1944);
 	}
 
 	public static String GenerateRandomDay(int randomMonth){
