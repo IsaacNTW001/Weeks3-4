@@ -5,10 +5,10 @@ public class A2 {
 
 	public static void main(String[] args) {
 
-		//System.out.println("test");
+		
 		// We setup a scanner to read the data
 		Scanner data = new Scanner(System.in);
-		//System.out.println("test");
+		
 
 		// Our first line tell us the size of the arrays we have to prepare
 		int numDataPoints = Integer.parseInt(data.nextLine());
@@ -29,7 +29,7 @@ public class A2 {
 		//System.out.println(cutPosition);
 
 
-		// TASK:
+		// TASK:s
 		// Go line by line and fill up the two arrays
 		// For each iteration, put the data in the correct index for BOTH arrays
 		//NumericalArrays numArray = new NumericalArrays();
@@ -51,12 +51,10 @@ public class A2 {
 			}
 
 		}
-		//yearAndPhone.add(currLine.substring(0,cutPosition));
-		//salary.add(Integer.valueOf(currLine.substring(cutPosition,currLine.length())));
 
 		// Close the Scanner
 		data.close();
-		//System.out.println("Outside of data.close");
+
 		// Sorting value by value
 		
 		// 1: You will need variables to keep values temporarily, one for the
@@ -65,7 +63,7 @@ public class A2 {
 
 		String swapString = "";
 
-		//Forsätt här! Jag vet fortfarande inte hur man betyder plats på element i en array.
+	
 		/*
 		for(int j=0; j<yearAndPhone.length;j++){
 			//System.out.println(swap+" "+salary[j]);
@@ -86,12 +84,14 @@ public class A2 {
 		*/
 
 		for(int m=0; m<salary.length;m++){
-			for(int j=0,k=1; j<yearAndPhone.length;j++,k++){
+			//System.out.println(salary.length);
+			for(int j=0,k=1; j<salary.length;j++,k++){
 			//System.out.println(swap+" "+salary[j]);
 			
 				if(k<salary.length){
 					if(salary[j]>salary[k]){
-						swap= salary[j];
+						//System.out.println("Entered if statement");
+						swap = salary[j];
 						salary[j] = salary[k];
 						salary[k] = swap;
 
@@ -119,7 +119,8 @@ public class A2 {
 
 		// These lines print out the sorted arrays
 		System.out.println(numDataPoints);
-		for(int i = 0; i < numDataPoints; i++)
+		for(int i = 0; i < numDataPoints; i++){
 			System.out.println(yearAndPhone[i] +" " +salary[i]);
+		}
 	}
 }
